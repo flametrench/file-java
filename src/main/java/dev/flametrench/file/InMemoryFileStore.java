@@ -137,10 +137,11 @@ public class InMemoryFileStore {
     }
 
     private void validate(FileMetadataInput input) {
-        if (input.scope() == null || input.scope().isBlank()) throw new InvalidFormatError("scope");
-        if (input.ownerUsrId() == null || input.ownerUsrId().isBlank()) throw new InvalidFormatError("owner_usr_id");
+        if (!Id.isValid(input.scope(), "org")) throw new InvalidFormatError("scope");
+        if (!Id.isValid(input.ownerUsrId(), "usr")) throw new InvalidFormatError("owner_usr_id");
         if (input.name() == null || input.name().isBlank()) throw new InvalidFormatError("name");
-        if (input.contentType() == null || input.contentType().isBlank()) throw new InvalidFormatError("content_type");
+        if (input.contentType() == null || !input.contentType().contains("/"))
+            throw new InvalidFormatError("content_type");
         if (input.status() == null) throw new InvalidFormatError("status");
         if (input.status() == FileStatus.deleted) throw new InvalidFormatError("status");
         if (input.status() == FileStatus.active) {
